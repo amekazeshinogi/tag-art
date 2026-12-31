@@ -58,8 +58,8 @@ function updateGuestStat(){
   stat.style.display='block';
   var r=guestRemaining();
   stat.textContent=r>0
-    ?('\u672C\u65E5\u306E\u4F53\u9A13\u751F\u6210\u56DE\u6570\u3000\u6B8B\u308A'+r+'\u56DE\uFF08\u3053\u306E\u7AEF\u672B\u306E\u8A08\u7B97\u3002\u30ED\u30B0\u30A4\u30F3\u3067\u6BCE\u65E51\u65E53\u56DE\u307E\u3067\u5229\u7528\u53EF\uFF09')
-    :('\u672C\u65E5\u306E\u4F53\u9A13\u56DE\u6570\u3092\u4F7F\u3044\u5207\u308A\u307E\u3057\u305F\u3002\u30ED\u30B0\u30A4\u30F3\u3059\u308B\u3068\u5F15\u304D\u7D9A\u304D\u751F\u6210\u3067\u304D\u307E\u3059');
+    ?'生成には無料登録が必要です（1日3回まで無料）'
+    :'生成には無料登録が必要です（1日3回まで無料）';
 }
 function trackGuestAttempt(){
   var user=(typeof currentUser!=='undefined')?currentUser:null;

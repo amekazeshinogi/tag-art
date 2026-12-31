@@ -1860,6 +1860,9 @@ async function generate(){
   const limit=userPlan==="pro"?20:(userCredits>0?999:3);
   if(count>=limit&&userCredits<=0){showPlanModal();return;}
   if(Object.keys(selected).length===0&&!selectedStyle){alert("タグを選択してください");return;}
+  // 未成年に見えるタグと、水着・グラマー体型は組み合わせ不可
+  const youngTag=/child|teen|youthful|baby face|school uniform|sailor uniform|petite|chibi/.test([selected.age,selected.outfit,selected.body].join(" "));
+  if((youngTag||!selected.age)&&(selected.outfit==="swimsuit"||selected.body==="curvy, voluptuous")){alert("水着・グラマーは、年齢感で「青年」か「大人系」のタグを選んだときだけ使えます");return;}
 
   const normalTags=Object.entries(selected).filter(([k])=>!k.startsWith("other_")).map(([,v])=>v).join(", ");
   const otherTexts=Object.entries(selected).filter(([k])=>k.startsWith("other_")).map(([,v])=>v);
